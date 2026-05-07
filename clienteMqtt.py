@@ -1,7 +1,7 @@
 import asyncio, ssl, certifi, logging, os
 import aiomqtt
 
-logging.basicConfig(format='%(asctime)s - cliente mqtt - %(levelname)s:%(message)s', level=logging.INFO, datefmt='%d/%m/%Y %H:%M:%S %z')
+logging.basicConfig(format='%(asctime)s - cliente mqtt - [%(taskName)s] - %(levelname)s:%(message)s', level=logging.INFO, datefmt='%d/%m/%Y %H:%M:%S %z')
 
 async def contar(estado):
     while True:
@@ -42,9 +42,9 @@ async def main():
         tls_context=tls_context,
     ) as client:
 
-        task1 = asyncio.create_task(messages(client))
-        task2 = asyncio.create_task(contar(estado))
-        task3 = asyncio.create_task(publish(client, estado))
+        task1 = asyncio.create_task(messages(client), name="Recibir")
+        task2 = asyncio.create_task(contar(estado), name="Contador")
+        task3 = asyncio.create_task(publish(client, estado), name="Publicar")
 
         await asyncio.gather(task1, task2, task3)
 

@@ -8,4 +8,5 @@ services:
       - SERVIDOR=${SERVIDOR}
       - TOPICO1=${TOPICO1}
       - TOPICO2=${TOPICO2}
+    stop_signal: SIGINT
     restart: unless-stopped
